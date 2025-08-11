@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kane Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background: #ff6600;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.5em;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 15px;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1em;
+        }
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .product span {
+            font-size: 1.1em;
+        }
+        @media (max-width: 600px) {
+            .product {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>Kane Store - Product List</header>
+    <div class="container">
+        <input type="text" id="search" placeholder="Search product..." onkeyup="filterProducts()">
+        <div id="product-list">
+            <div class="product"><span>Softdrink Small</span><span>₱13</span></div>
+            <div class="product"><span>Softdrink Big</span><span>₱30</span></div>
+            <div class="product"><span>Magic Sarap</span><span>₱6</span></div>
+            <div class="product"><span>3 in 1 Coffee</span><span>₱15</span></div>
+            <div class="product"><span>1 Box Marlboro</span><span>₱200</span></div>
+            <div class="product"><span>Shampoo</span><span>₱10</span></div>
+            <div class="product"><span>Creamsilk</span><span>₱12</span></div>
+        </div>
+    </div>
+    <script>
+        function filterProducts() {
+            let input = document.getElementById('search').value.toLowerCase();
+            let products = document.getElementsByClassName('product');
+            for (let i = 0; i < products.length; i++) {
+                let name = products[i].getElementsByTagName('span')[0].innerText.toLowerCase();
+                products[i].style.display = name.includes(input) ? '' : 'none';
+            }
+        }
+    </script>
+</body>
+</html>
